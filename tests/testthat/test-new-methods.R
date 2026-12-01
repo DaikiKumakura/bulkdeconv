@@ -43,11 +43,11 @@ test_that("gedit matches gene names case-insensitively and needs enough shared g
 test_that("danaher scores are mean log2 expression of the markers and sample independent", {
   mk <- list(A = c("G1", "G2"), B = "G3", C = "MISSING")
   X <- matrix(c(1, 3, 7, 0, 15, 1), 3, 2, dimnames = list(c("G1", "G2", "G3"), c("s1", "s2")))
-  s <- run_native("danaher_fit", X, mk)
+  expect_warning(s <- run_native("danaher_fit", X, mk), "no markers found for: C")
   expect_equal(s[, "A"], c(s1 = mean(log2(c(2, 4))), s2 = mean(log2(c(1, 16)))))
   expect_equal(s[, "B"], c(s1 = 3, s2 = 1))
   expect_true(all(is.na(s[, "C"])))
-  expect_equal(run_native("danaher_fit", X[, 1, drop = FALSE], mk), s[1, , drop = FALSE])
+  expect_equal(suppressWarnings(run_native("danaher_fit", X[, 1, drop = FALSE], mk)), s[1, , drop = FALSE])
 })
 
 test_that("the three methods run through bulkdeconv()", {

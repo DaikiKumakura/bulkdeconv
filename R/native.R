@@ -69,6 +69,14 @@ bd_native <- list(
     data <- data[common, , drop = FALSE]
     reg <- reg[common, , drop = FALSE]
     data <- data - apply(data, 1L, stats::median)
+    # A sample equal to the per-gene median of the run (for example two of
+    # three samples identical) is all zero after centring and has no score.
+    flat <- colnames(data)[colSums(abs(data)) == 0]
+    if (length(flat)) {
+      stop("BASE cannot score sample(s) identical to the median of the run: ",
+           paste(flat, collapse = ", "), "; remove duplicated samples or add more samples",
+           call. = FALSE)
+    }
     cnum <- ncol(data)
     rnum <- nrow(data)
     # column-wise cumulative sums from one cumsum over the whole matrix
@@ -120,6 +128,7 @@ bd_native <- list(
       cols <- colnames(z) %in% mapping[mapping$Subtype == s, 1L]
       if (any(cols)) out[[s]] <- apply(z[, cols, drop = FALSE], 1L, stats::median)
     }
+    if (!length(out)) stop("BASE could not score any cell type for these samples", call. = FALSE)
     res <- do.call(cbind, out)
     rownames(res) <- rownames(scores)
     res

@@ -1,3 +1,15 @@
+# bulkdeconv (development version)
+
+* `danaher` and `imsig` now warn, naming the cell types, when the data lack every
+  marker (Danaher) or every correlated gene (ImSig) of a cell type; those columns
+  are NA. Before, Danaher gave NA without a warning and ImSig gave NaN.
+* `base` now stops with a message naming the samples when a sample equals the
+  per-gene median of the run (for example two of three samples identical);
+  before, it failed with an unrelated R error.
+* New tests run every built-in method on edge-case inputs (genes that are zero in
+  all samples, 30% of the genes, one sample, a duplicated sample) and require
+  finite scores or an error that states the cause.
+
 # bulkdeconv 0.5.0
 
 * `mysort` is now implemented in the package: it no longer needs e1071 or preprocessCore

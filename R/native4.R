@@ -75,13 +75,19 @@ bd_native$gedit_fit <- function(X, ref, sigs_per_type = 50L) {
 bd_native$danaher_fit <- function(X, markers) {
   L <- log2(as.matrix(X) + 1)
   rownames(L) <- toupper(rownames(L))
+  found <- vapply(markers, function(g) any(toupper(g) %in% rownames(L)), logical(1))
+  if (!any(found)) stop("no Danaher marker gene is in the data; check the gene symbols", call. = FALSE)
+  if (!all(found)) {
+    # A cell type without markers keeps its column, filled with NA.
+    warning("no markers found for: ", paste(names(markers)[!found], collapse = ", "),
+            "; their scores are NA", call. = FALSE)
+  }
   s <- vapply(markers, function(g) {
     g <- intersect(toupper(g), rownames(L))
     if (!length(g)) return(rep(NA_real_, ncol(L)))
     colMeans(L[g, , drop = FALSE])
   }, numeric(ncol(L)))
-  s <- matrix(s, nrow = ncol(L), dimnames = list(colnames(L), names(markers)))
-  s
+  matrix(s, nrow = ncol(L), dimnames = list(colnames(L), names(markers)))
 }
 
 # ---- PUREE tumour purity ----

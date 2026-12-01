@@ -127,9 +127,18 @@ bd_native$imsig_fit <- function(X, sig, r = 0.6) {
     keep <- c(keep, gs[apply(cm, 1L, function(x) !all(x == 0))])
   }
   sg_keep <- sg[as.character(sg$gene) %in% keep, , drop = FALSE]
+  if (!nrow(sg_keep)) stop("no ImSig cell type has correlated genes in the data", call. = FALSE)
+  empty <- setdiff(levels(sg_keep$cell), as.character(sg_keep$cell))
+  if (length(empty)) {
+    # A cell type without retained genes keeps its column, filled with NA
+    # (the mean of no genes would otherwise be NaN).
+    warning("no correlated genes found for: ", paste(empty, collapse = ", "),
+            "; their scores are NA", call. = FALSE)
+  }
   avg <- e[rownames(e) %in% keep, , drop = FALSE]
   out <- vapply(levels(sg_keep$cell), function(ct) {
     gs <- as.character(sg_keep$gene[sg_keep$cell %in% ct])
+    if (!length(gs)) return(rep(NA_real_, ncol(X)))
     colMeans(avg[gs, , drop = FALSE], na.rm = TRUE)
   }, numeric(ncol(X)))
   matrix(out, nrow = ncol(X), dimnames = list(colnames(X), levels(sg_keep$cell)))
