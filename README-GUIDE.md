@@ -274,7 +274,7 @@ listed in [`inst/COPYRIGHTS`](https://github.com/DaikiKumakura/bulkdeconv/blob/m
 
 ## Citation
 
-Kumakura, D. (2026). *bulkdeconv: Cell-Type Deconvolution of Tumor Bulk RNA-Seq Through One Function* [Software]. [DOI: 10.5281/zenodo.24210481](https://doi.org/10.5281/zenodo.24210481).
+Kumakura, D. (2026). *bulkdeconv: Cell-type deconvolution of tumor bulk RNA-seq through one function* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24210481](https://doi.org/10.5281/zenodo.24210481)
 
 Citation metadata: [CITATION.cff](CITATION.cff).
 
